@@ -6,6 +6,8 @@
 
 App para el **BlackBerry Style 9670** (teléfono de tapa, BlackBerry OS 6) que **toma fotos con la tapa cerrada y las muestra en la pantalla externa**. El teléfono no trae esta función de fábrica.
 
+<p align="center"><img src="docs/assets/camera-demo.gif" alt="Demostración de la cámara en el BlackBerry Style 9670" width="270"></p>
+
 > Proyecto autodidacta de ingeniería inversa: cómo llegar a hardware de 2010 con solo las APIs públicas, sin las firmas de RIM, que ya no se pueden obtener.
 
 ## Meta

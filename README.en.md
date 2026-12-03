@@ -6,6 +6,8 @@
 
 An app for the **BlackBerry Style 9670** (a flip phone running BlackBerry OS 6) that **takes photos with the flip closed and displays them on the external screen**. The phone does not offer this feature out of the box.
 
+<p align="center"><img src="docs/assets/camera-demo.gif" alt="Camera demonstration on the BlackBerry Style 9670" width="270"></p>
+
 > A self taught reverse engineering project: using 2010 hardware through public APIs alone, without RIM signing keys, which are no longer available.
 
 ## Goal
