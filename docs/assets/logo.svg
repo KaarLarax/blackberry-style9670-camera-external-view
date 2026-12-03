@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Cámara 9670">
+  <defs>
+    <linearGradient id="cuerpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f47"/>
+      <stop offset="1" stop-color="#16191d"/>
+    </linearGradient>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b82c4"/>
+      <stop offset="1" stop-color="#9bd0f0"/>
+    </linearGradient>
+    <clipPath id="pantalla"><rect x="50" y="58" width="60" height="78" rx="4"/></clipPath>
+  </defs>
+  <!-- teléfono cerrado -->
+  <rect x="36" y="12" width="88" height="140" rx="20" fill="url(#cuerpo)"/>
+  <rect x="36" y="12" width="88" height="140" rx="20" fill="none" stroke="#5b626c" stroke-width="2"/>
+  <!-- lente de la cámara -->
+  <circle cx="80" cy="34" r="12" fill="#0b0d10" stroke="#8a929c" stroke-width="3"/>
+  <circle cx="80" cy="34" r="6" fill="#1e3a5f"/>
+  <circle cx="77" cy="31" r="2" fill="#cfe6ff"/>
+  <circle cx="104" cy="30" r="3" fill="#f5f0d0"/>
+  <!-- pantalla externa con la foto -->
+  <g clip-path="url(#pantalla)">
+    <rect x="50" y="58" width="60" height="78" fill="url(#cielo)"/>
+    <circle cx="96" cy="74" r="7" fill="#ffd84d"/>
+    <path d="M50 136 L68 100 L80 116 L92 96 L110 136 Z" fill="#2f6b3a"/>
+    <path d="M50 136 L68 100 L74 108 L62 136 Z" fill="#3f8a4c"/>
+  </g>
+  <rect x="50" y="58" width="60" height="78" rx="4" fill="none" stroke="#0b0d10" stroke-width="2"/>
+  <!-- botón lateral -->
+  <rect x="124" y="70" width="5" height="22" rx="2" fill="#8a929c"/>
+</svg>
