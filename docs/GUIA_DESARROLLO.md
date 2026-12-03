@@ -1,5 +1,7 @@
 # Guía de desarrollo
 
+**Español** · [English](DEVELOPMENT_GUIDE.en.md)
+
 Todo lo necesario para pasar de un clon vacío a la app corriendo en el teléfono, y para empezar a modificar el código.
 
 ## 1. Qué trae el proyecto y qué no
@@ -122,7 +124,7 @@ cat /tmp/preverify.log      # cómo se llamó a preverify.exe
 El teléfono corre una JVM de Java ME, cercana a **Java 1.3**. Sin esto, `rapc` falla con errores poco claros:
 
 - **No hay** genéricos, *autoboxing*, `for (x : lista)`, `enum`, anotaciones ni `String.format`.
-- **No hay** `String.split`, `ArrayList` ni `HashMap`: usa `java.util.Vector` y `Hashtable` (por eso existe `split()` propio).
+- **No hay** `String.split`, `ArrayList` ni `HashMap`: usa `java.util.Vector` y `Hashtable` si necesitas esas estructuras.
 - Las clases anónimas sí funcionan; la app las usa para hilos (`new Thread() { … }`) y para `invokeLater`.
 - **Nunca bloquees el hilo de la UI**: la cámara, los archivos y el procesamiento de imágenes van en un `Thread` aparte. Para tocar la interfaz desde otro hilo, usa `invokeLater` o `invokeAndWait`.
 

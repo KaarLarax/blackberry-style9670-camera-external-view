@@ -1,5 +1,7 @@
 # Cómo contribuir
 
+**Español** · [English](CONTRIBUTING.en.md)
+
 ¡Gracias por el interés! Es un proyecto pequeño de aprendizaje; toda ayuda cuenta.
 
 ## Qué es útil

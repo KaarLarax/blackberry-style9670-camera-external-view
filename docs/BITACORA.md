@@ -1,5 +1,7 @@
 # Bitácora del proyecto
 
+**Español** · [English](PROJECT_LOG.en.md)
+
 Cómo se llegó a `Camara9670`. Cada «sonda» fue una app desechable que medía **una sola cosa** en el teléfono real y la escribía en el *eventlog* (`bjavaloader eventlog`). Las sondas no se incluyen en el repositorio: aquí queda solo lo que demostraron.
 
 ## 1. Montar la cadena de herramientas en Linux
