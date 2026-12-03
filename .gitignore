@@ -1,0 +1,24 @@
+# Resultados de compilacion
+build/
+*.cod
+*.cso
+*.csl
+*.debug
+*.jar
+*.jad
+
+# SDK de RIM: propietario, no se redistribuye
+jde-sdk/
+*.exe
+*.cab
+
+# Registros del telefono (pueden contener datos personales)
+eventlog*.txt
+*.err
+
+# Editores y sistema
+.idea/
+.vscode/
+*.iml
+__pycache__/
+.DS_Store
