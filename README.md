@@ -74,7 +74,7 @@ El proceso completo, con cada sonda y lo que demostró, está en [`docs/BITACORA
 
 - Linux con **Docker** y **Python 3**.
 - Un **BlackBerry Style 9670** con OS 6, conectado por USB.
-- El instalador **BlackBerry_JDE_6.0.0.exe**. Por licencia, el SDK de RIM **no se incluye**.
+- El instalador **BlackBerry_JDE_6.0.0.exe**. Por licencia, el SDK de RIM **no se incluye**; hay una copia verificada en [Internet Archive](https://archive.org/download/java-for-blackberryos/BlackBerry%20JDE/BlackBerry_JDE_6.0.0.exe) (hashes en la [guía](docs/GUIA_DESARROLLO.md#conseguir-el-instalador-del-jde)).
 
 ### Preparar el SDK y compilar
 

@@ -21,11 +21,27 @@ No hace falta instalar Java 6, wine ni Barry en tu sistema: todo corre dentro de
 | Docker | Contenedores de compilación e instalación | `docker run --rm hello-world` |
 | Python 3 | Extraer el SDK y parchar `net_rim_api.jar` | `python3 --version` |
 | `lsusb` (paquete `usbutils`) | Encontrar el teléfono por USB | `lsusb -d 0fca:` |
-| BlackBerry JDE 6.0.0 | `rapc.jar`, `preverify.exe`, `net_rim_api.jar` | Archivo `BlackBerry_JDE_6.0.0.exe` (~263 MB) |
+| BlackBerry JDE 6.0.0 | `rapc.jar`, `preverify.exe`, `net_rim_api.jar` | Archivo `BlackBerry_JDE_6.0.0.exe` (~263 MB, ver abajo) |
 | BlackBerry Style 9670, OS 6 | Probar la app | — |
 
-El instalador que se usó tiene este SHA-256:
-`923aae80e2a12627f5cb9f6383798897051eae69789af3bd4b6d6a97895f7d73`
+### Conseguir el instalador del JDE
+
+BlackBerry ya no lo ofrece. Internet Archive conserva una copia **idéntica** a la que se usó en este proyecto, en la colección [*Java for BlackBerry OS*](https://archive.org/details/java-for-blackberryos):
+
+```bash
+curl -L -o BlackBerry_JDE_6.0.0.exe \
+  "https://archive.org/download/java-for-blackberryos/BlackBerry%20JDE/BlackBerry_JDE_6.0.0.exe"
+sha256sum BlackBerry_JDE_6.0.0.exe
+```
+
+Comprueba que coincida antes de usarlo (263 180 888 bytes):
+
+| Algoritmo | Valor |
+|---|---|
+| SHA-256 | `923aae80e2a12627f5cb9f6383798897051eae69789af3bd4b6d6a97895f7d73` |
+| SHA-1 | `46a07d4da6e994aa007f1a5fff14ce29495a1e77` |
+
+El software es de RIM/BlackBerry Ltd. y sigue sujeto a su licencia; este repositorio solo enlaza a la copia archivada y no la redistribuye.
 
 ## 3. Montarlo paso a paso
 
@@ -34,7 +50,7 @@ git clone https://github.com/KaarLarax/blackberry-style9670-camera-external-view
 cd blackberry-style9670-camera-external-view
 
 # 1. Extraer el SDK del instalador (construye la imagen jde-9670 la primera vez)
-scripts/setup_sdk.sh ~/Descargas/BlackBerry_JDE_6.0.0.exe      # -> jde-sdk/
+scripts/setup_sdk.sh BlackBerry_JDE_6.0.0.exe                  # -> jde-sdk/
 export JDE_SDK=$PWD/jde-sdk
 
 # 2. Compilar
