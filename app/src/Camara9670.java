@@ -28,7 +28,6 @@ public class Camara9670 extends UiApplication implements SensorListener, MediaAc
   static final String DIR = "file:///store/home/user/pictures/";
   static final long GUID = 0x9670CA3E5E5A0010L;
   Player pl; VideoControl vc; Field visor; P p; int fotos; boolean ocupado;
-  String encSel;   // encoding chico elegido para que la foto salga rapido; null = resolucion por defecto
   public static void main(String[] a) { new Camara9670().enterEventDispatcher(); }
   Camara9670() {
     EventLogger.register(GUID, "Camara9670", EventLogger.VIEWER_STRING);
@@ -61,38 +60,7 @@ public class Camara9670 extends UiApplication implements SensorListener, MediaAc
     visor = f;
     invokeAndWait(new Runnable() { public void run() { p.insert(f, 0); } });
     pl.start(); vc.setVisible(true);
-    if (encSel == null) encSel = elegirEncoding();
-    log("camara lista estado=" + pl.getState() + " enc=" + encSel);
-  }
-  // Elige el tamanio de foto mas pequenio que soporte la camara: capturar menos pixeles es mucho mas rapido.
-  String elegirEncoding() {
-    try {
-      String lista = System.getProperty("video.snapshot.encodings");
-      if (lista == null) return null;
-      String mejor = null; long area = Long.MAX_VALUE;
-      String[] parts = split(lista, ' ');
-      for (int i = 0; i < parts.length; i++) {
-        String e = parts[i];
-        int w = valor(e, "width"), h = valor(e, "height");
-        if (w <= 0 || h <= 0) continue;
-        long a = (long) w * h;
-        if (a < area) { area = a; mejor = e; }
-      }
-      return mejor;
-    } catch (Throwable t) { log("encoding " + t); return null; }
-  }
-  static int valor(String e, String clave) {
-    int i = e.indexOf(clave + "=");
-    if (i < 0) return -1;
-    i += clave.length() + 1; int j = i;
-    while (j < e.length() && e.charAt(j) >= '0' && e.charAt(j) <= '9') j++;
-    try { return Integer.parseInt(e.substring(i, j)); } catch (Throwable t) { return -1; }
-  }
-  static String[] split(String s, char c) {
-    java.util.Vector v = new java.util.Vector(); int i = 0;
-    for (int j = 0; j < s.length(); j++) if (s.charAt(j) == c) { if (j > i) v.addElement(s.substring(i, j)); i = j + 1; }
-    if (i < s.length()) v.addElement(s.substring(i));
-    String[] r = new String[v.size()]; v.copyInto(r); return r;
+    log("camara lista estado=" + pl.getState());
   }
   void cerrar() {
     try { pl.stop(); } catch (Throwable t) { }
@@ -107,9 +75,7 @@ public class Camara9670 extends UiApplication implements SensorListener, MediaAc
     estado("Tomando foto...");
     new Thread() { public void run() {
       try {
-        byte[] b = null;
-        try { b = vc.getSnapshot(encSel); } catch (Throwable t) { log("snap enc " + t); }
-        if (b == null && encSel != null) b = vc.getSnapshot(null);   // si el tamanio chico falla, resolucion por defecto
+        byte[] b = vc.getSnapshot(null);
         if (b == null) {
           estado("No se pudo. Abre la tapa y cierra");
           log("snapshot nula tapa=" + Sensor.getState(Sensor.FLIP));
@@ -147,8 +113,7 @@ public class Camara9670 extends UiApplication implements SensorListener, MediaAc
     try {
       int W = p.getWidth(), H = p.getHeight();
       if (W <= 0 || H <= 0) { W = 240; H = 320; }
-      // Si pedimos foto chica, decodificala entera (es barata). Si es la de resolucion por defecto, reducela.
-      int esc = (encSel != null) ? 1 : Math.max(1, Math.min(2592 / Math.max(W, H), 1944 / Math.min(W, H)));
+      int esc = Math.max(1, Math.min(2592 / Math.max(W, H), 1944 / Math.min(W, H)));
       Bitmap src = Bitmap.createBitmapFromBytes(b, 0, b.length, esc);
       int sw = src.getWidth(), sh = src.getHeight();
       int[] in = new int[sw * sh];

@@ -24,7 +24,7 @@ El 9670 tiene una cámara de 5 MP por fuera y una pantalla externa pequeña, per
 | La foto se **muestra girada y escalada** en la pantalla externa | ✅ Funciona |
 | **Rearme automático**: al abrir y volver a cerrar la tapa, la cámara queda lista para otra foto | ✅ Funciona |
 | Giro según la **posición del teléfono** (acelerómetro) y corrección con **volumen ↑/↓** | 🧪 Implementado, en pruebas |
-| **Captura rápida** con la resolución más pequeña que soporte la cámara | 🧪 Implementado, en pruebas |
+| Captura a la resolución predeterminada de la cámara | ✅ Funciona con la tapa cerrada |
 | **Aviso al disparar**: vibración, clic del zumbador y destello del LED | 🧪 Implementado, en pruebas |
 | **Visor en vivo** en la pantalla externa | ❌ No es posible sin firma (ver abajo) |
 

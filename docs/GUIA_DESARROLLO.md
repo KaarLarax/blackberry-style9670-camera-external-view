@@ -109,7 +109,7 @@ cat /tmp/preverify.log      # cómo se llamó a preverify.exe
 |---|---|
 | Arranque: pantalla externa, sensor de tapa, acelerómetro, hilo de repintado | constructor `Camara9670()` |
 | Abrir y cerrar la cámara | `abrir()`, `cerrar()` |
-| Elegir la resolución más pequeña | `elegirEncoding()`, `valor()`, `split()` |
+| Capturar con la resolución predeterminada | `disparar()` → `getSnapshot(null)` |
 | Tomar, guardar y avisar | `disparar()`, `escribir()`, `avisarFoto()` |
 | Girar y escalar la foto | `posicion()`, `mostrar()`, `dibujar()`, `corregir()` |
 | Rearmar al abrir la tapa | `onSensorUpdate()` |

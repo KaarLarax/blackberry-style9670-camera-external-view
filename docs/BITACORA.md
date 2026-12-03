@@ -38,6 +38,6 @@ Conclusión: **la app muestra la foto tomada**, que es lo máximo alcanzable con
 1. Interfaz limpia en la pantalla externa: fondo negro, estado en texto y la última foto centrada.
 2. La foto se **gira 90° y se escala** para llenar la pantalla externa (240×320).
 3. **Acelerómetro**: el giro depende de cómo se sostiene el teléfono. Volumen ↑/↓ lo corrige y la app recuerda el ajuste para cada posición.
-4. **Captura rápida**: la app lee `video.snapshot.encodings` y pide el tamaño más pequeño. Si falla, vuelve a la resolución por defecto.
+4. **Captura**: se usa `getSnapshot(null)`. Pedir explícitamente 640×480 hizo que varias capturas con la tapa cerrada devolvieran `null`, aunque la cámara estuviera iniciada. Se volvió al valor predeterminado y se verificaron dos fotos consecutivas, abriendo la tapa para rearmar entre ellas.
 5. **Aviso al disparar**: vibración, clic del zumbador y destello del LED, cada uno solo si `isSupported()` lo confirma.
 6. Repintado cada 500 ms, porque el reloj del sistema también dibuja en la pantalla externa.
